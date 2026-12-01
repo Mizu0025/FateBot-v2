@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { COMFYUI_SERVICE_CONFIG } from '../config/constants';
-import type { PromptQueue } from '../queue/queue';
-import type { ComfyUiServiceManager } from './comfyui-service-manager';
-import { InactivityManager } from './inactivity-manager';
+import { COMFYUI_SERVICE_CONFIG } from '../config/constants.js';
+import type { PromptQueue } from '../queue/queue.js';
+import type { ComfyUiServiceManager } from './comfyui-service-manager.js';
+import { InactivityManager } from './inactivity-manager.js';
 
 vi.mock('../config/logger');
 vi.mock('./comfyui-service-manager');

@@ -1,9 +1,9 @@
 import { promises as fs } from 'node:fs';
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { COMFYUI_CONFIG } from '../config/constants';
-import { logger } from '../config/logger';
-import { minimalWorkflowData } from '../test-utils';
-import { WorkflowLoader } from './workflow-loader';
+import { COMFYUI_CONFIG } from '../config/constants.js';
+import { logger } from '../config/logger.js';
+import { minimalWorkflowData } from '../test-utils.js';
+import { WorkflowLoader } from './workflow-loader.js';
 
 vi.mock('fs', () => ({
     promises: {

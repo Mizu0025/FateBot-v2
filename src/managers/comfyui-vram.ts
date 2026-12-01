@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import type { ErrorDetails } from '../types/errors';
-import { SystemError } from '../types/errors';
+import type { ErrorDetails } from '../types/errors.js';
+import { SystemError } from '../types/errors.js';
 
 const execFileAsync = promisify(execFile);
 /** Per-probe budget so a wedged GPU management tool can't stall a generation. */

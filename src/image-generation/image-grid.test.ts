@@ -1,9 +1,9 @@
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { logger } from '../config/logger';
-import { getDomainPath, getImageFilename } from './filename-utils';
-import { ImageGrid } from './image-grid';
+import { logger } from '../config/logger.js';
+import { getDomainPath, getImageFilename } from './filename-utils.js';
+import { ImageGrid } from './image-grid.js';
 
 // Mock all dependencies
 vi.mock('sharp');

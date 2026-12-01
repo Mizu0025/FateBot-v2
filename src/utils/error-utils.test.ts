@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { InsufficientVRAMError } from '../managers/comfyui-vram';
-import { SystemError } from '../types/errors';
-import { classifyGenerationError } from './error-utils';
+import { InsufficientVRAMError } from '../managers/comfyui-vram.js';
+import { SystemError } from '../types/errors.js';
+import { classifyGenerationError } from './error-utils.js';
 
 describe('classifyGenerationError', () => {
     describe('VRAM headroom refusals', () => {

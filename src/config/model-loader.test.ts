@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
-import { COMFYUI_CONFIG } from './constants';
-import { ModelLoader } from './model-loader';
+import { COMFYUI_CONFIG } from './constants.js';
+import { ModelLoader } from './model-loader.js';
 
 // `fs.promises.readFile` is now the single fs entry point (P1-1): mock it via
 // an explicit factory so the test's vi.fn and the source's `import { promises

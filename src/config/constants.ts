@@ -1,5 +1,5 @@
-import { VramProbe } from '../managers/comfyui-vram';
-import env from './env';
+import { VramProbe } from '../managers/comfyui-vram.js';
+import env from './env.js';
 
 /**
  * Bot connection and identification settings. TLS is env-driven (P1-3):

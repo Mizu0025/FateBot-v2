@@ -1,13 +1,13 @@
 import 'dotenv/config';
 import IRC from 'irc-framework';
-import { BOT_CONFIG } from './config/constants';
-import { logger } from './config/logger';
-import { CommandHandler } from './handlers/command-handler';
-import { MessageHandler } from './handlers/message-handler';
-import { ComfyUiServiceManager } from './managers/comfyui-service-manager';
-import { InactivityManager } from './managers/inactivity-manager';
-import { PromptQueue } from './queue/queue';
-import { GenerationWorker } from './queue/worker';
+import { BOT_CONFIG } from './config/constants.js';
+import { logger } from './config/logger.js';
+import { CommandHandler } from './handlers/command-handler.js';
+import { MessageHandler } from './handlers/message-handler.js';
+import { ComfyUiServiceManager } from './managers/comfyui-service-manager.js';
+import { InactivityManager } from './managers/inactivity-manager.js';
+import { PromptQueue } from './queue/queue.js';
+import { GenerationWorker } from './queue/worker.js';
 import type {
     IrcClient,
     IrcConnectOptions,
@@ -15,7 +15,7 @@ import type {
     IrcJoinEvent,
     IrcMessageEvent,
     IrcRawEvent,
-} from './types/irc';
+} from './types/irc.js';
 
 /**
  * Redacts credential-bearing IRC lines before they are written to the journal

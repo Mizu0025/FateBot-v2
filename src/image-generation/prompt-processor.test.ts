@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import { describe, expect, it, type Mock, vi } from 'vitest';
-import { logger } from '../config/logger';
-import { minimalWorkflowData } from '../test-utils';
-import type { FilteredPrompt, ModelConfiguration, WorkflowData } from '../types';
-import { PromptProcessor } from './prompt-processor';
+import { logger } from '../config/logger.js';
+import { minimalWorkflowData } from '../test-utils.js';
+import type { FilteredPrompt, ModelConfiguration, WorkflowData } from '../types/index.js';
+import { PromptProcessor } from './prompt-processor.js';
 
 vi.mock('../config/logger', () => ({
     logger: {

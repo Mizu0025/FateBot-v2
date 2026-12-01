@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FateBotError, SystemError, UserError } from './errors';
+import { FateBotError, SystemError, UserError } from './errors.js';
 
 describe('Custom Errors', () => {
     describe('FateBotError', () => {

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import winston from 'winston';
-import env from './env';
+import env from './env.js';
 
 // Read log-level / file-logging from the validated environment (single source
 // of truth, P1-5) instead of direct `process.env` reads.

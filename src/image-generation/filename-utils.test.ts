@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { COMFYUI_CONFIG } from '../config/constants';
-import { getDomainPath, getImageFilename } from './filename-utils';
+import { COMFYUI_CONFIG } from '../config/constants.js';
+import { getDomainPath, getImageFilename } from './filename-utils.js';
 
 // Mock the logger to prevent console output during tests
 vi.mock('../config/logger', () => ({

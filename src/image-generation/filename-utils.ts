@@ -1,5 +1,5 @@
-import { COMFYUI_CONFIG } from '../config/constants';
-import { logger } from '../config/logger';
+import { COMFYUI_CONFIG } from '../config/constants.js';
+import { logger } from '../config/logger.js';
 
 /**
  * Generates a consistent filename for a generated image.

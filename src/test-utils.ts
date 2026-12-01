@@ -1,4 +1,4 @@
-import type { WorkflowData } from './types';
+import type { WorkflowData } from './types.js';
 
 /**
  * Fully typed minimal ComfyUI workflow used as a fixture in tests.

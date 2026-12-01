@@ -1,4 +1,4 @@
-import { logger } from './config/logger';
+import { logger } from './config/logger.js';
 
 /**
  * The narrow subset of FateBot the shutdown path needs — no dependency on

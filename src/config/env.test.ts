@@ -1,6 +1,6 @@
 import { bool, cleanEnv, port, str } from 'envalid';
 import { describe, expect, it, vi } from 'vitest';
-import { nonNegInt, posInt } from './env';
+import { nonNegInt, posInt } from './env.js';
 
 describe('env validation', () => {
     it('validates all required variables and applies defaults', () => {

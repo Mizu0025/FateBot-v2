@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { logger } from '../config/logger';
-import type { FilteredPrompt, ModelConfiguration, PromptData, WorkflowData } from '../types';
+import { logger } from '../config/logger.js';
+import type { FilteredPrompt, ModelConfiguration, PromptData, WorkflowData } from '../types/index.js';
 
 /**
  * Handles the extraction and transformation of workflow data into

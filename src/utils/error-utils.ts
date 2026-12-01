@@ -1,5 +1,5 @@
-import { InsufficientVRAMError } from '../managers/comfyui-vram';
-import { type ErrorDetails, SystemError } from '../types/errors';
+import { InsufficientVRAMError } from '../managers/comfyui-vram.js';
+import { type ErrorDetails, SystemError } from '../types/errors.js';
 
 /**
  * Well-known error categories for generation failures.

@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { COMFYUI_CONFIG, COMFYUI_SERVICE_CONFIG, VRAM_GATE_CONFIG } from '../config/constants';
-import { SystemError } from '../types/errors';
-import { ComfyUiServiceManager } from './comfyui-service-manager';
-import { InsufficientVRAMError } from './comfyui-vram';
+import { COMFYUI_CONFIG, COMFYUI_SERVICE_CONFIG, VRAM_GATE_CONFIG } from '../config/constants.js';
+import { SystemError } from '../types/errors.js';
+import { ComfyUiServiceManager } from './comfyui-service-manager.js';
+import { InsufficientVRAMError } from './comfyui-vram.js';
 
 vi.mock('../config/logger');
 // Explicit factory: Vitest's bare vi.mock('child_process') auto-mock does not

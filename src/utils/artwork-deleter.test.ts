@@ -1,8 +1,8 @@
 import { promises as fs } from 'node:fs';
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { COMFYUI_CONFIG } from '../config/constants';
-import { logger } from '../config/logger';
-import { deleteArtworkTarget } from './artwork-deleter';
+import { COMFYUI_CONFIG } from '../config/constants.js';
+import { logger } from '../config/logger.js';
+import { deleteArtworkTarget } from './artwork-deleter.js';
 
 vi.mock('../config/logger');
 vi.mock('fs', () => ({
