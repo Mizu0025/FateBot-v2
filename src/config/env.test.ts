@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { envSchema } from './env';
 
 describe('env validation (Zod)', () => {
-    const originalEnv = process.env;
+    const originalEnv = { ...process.env };
 
     beforeEach(() => {
         vi.resetModules();
@@ -13,22 +13,20 @@ describe('env validation (Zod)', () => {
         process.env = originalEnv;
     });
 
-    it('applies defaults when variables are missing', () => {
-        // Clear relevant env vars for test
-        delete process.env.SERVER;
-        delete process.env.CHANNEL;
-        delete process.env.NICK;
-        delete process.env.TRIGGER_WORD;
-        delete process.env.PORT;
-        delete process.env.TLS;
+    const clearEnvKeys = () => {
+        ['SERVER', 'CHANNEL', 'NICK', 'TRIGGER_WORD', 'PORT', 'TLS'].forEach((key) => {
+            delete process.env[key as keyof typeof process.env];
+        });
+    };
 
-        const result = envSchema.safeParse({});
-        expect(result.success).toBe(true);
-        if (result.success) {
-            expect(result.data.SERVER).toBe('address');
-            expect(result.data.PORT).toBe(6667);
-            expect(result.data.TLS).toBe(false);
-        }
+    it('applies defaults when variables are missing', () => {
+        clearEnvKeys();
+        const data = envSchema.parse({});
+        expect(data).toMatchObject({
+            SERVER: 'address',
+            PORT: 6667,
+            TLS: false,
+        });
     });
 
     it('accepts explicit values and validates types', () => {
@@ -36,37 +34,28 @@ describe('env validation (Zod)', () => {
         process.env.PORT = '7000';
         process.env.TLS = 'true';
 
-        const result = envSchema.safeParse(process.env);
-        expect(result.success).toBe(true);
-        if (result.success) {
-            expect(result.data.SERVER).toBe('my-server');
-            expect(result.data.PORT).toBe(7000);
-            expect(result.data.TLS).toBe(true);
-        }
+        const data = envSchema.parse(process.env);
+        expect(data).toMatchObject({
+            SERVER: 'my-server',
+            PORT: 7000,
+            TLS: true,
+        });
     });
 
     it('rejects invalid types', () => {
         process.env.PORT = 'not-a-number';
-        const result = envSchema.safeParse(process.env);
-        expect(result.success).toBe(false);
+        expect(() => envSchema.parse(process.env)).toThrow();
     });
 
     it('handles TLS default logic correctly', () => {
         // Test default case (port 6667 -> TLS false)
-        delete process.env.PORT;
-        delete process.env.TLS;
-        let result = envSchema.safeParse({});
-        expect(result.success).toBe(true);
-        if (result.success) {
-            expect(result.data.TLS).toBe(false);
-        }
+        clearEnvKeys();
+        let data = envSchema.parse({});
+        expect(data.TLS).toBe(false);
 
         // Test port 6697 -> TLS true
         process.env.PORT = '6697';
-        result = envSchema.safeParse({});
-        expect(result.success).toBe(true);
-        if (result.success) {
-            expect(result.data.TLS).toBe(true);
-        }
+        data = envSchema.parse({});
+        expect(data.TLS).toBe(true);
     });
 });
