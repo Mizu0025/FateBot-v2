@@ -3,7 +3,7 @@ import { z } from 'zod';
 /**
  * Zod schema for environment variable validation.
  */
-const toNumber = (v: unknown) => (v === undefined || v === "" ? undefined : Number(v));
+const toNumber = (v: unknown) => (v === undefined || v === '' ? undefined : Number(v));
 
 export const envSchema = z.object({
     SERVER: z.string().default('address'),
@@ -11,7 +11,7 @@ export const envSchema = z.object({
     NICK: z.string().default('nick'),
     TRIGGER_WORD: z.string().default('!trigger'),
     PORT: z.preprocess(toNumber, z.number().int().positive().default(6667)),
-    
+
     // Handle TLS default logic
     TLS: z.preprocess((v) => {
         if (v === undefined || v === '') {
@@ -28,28 +28,28 @@ export const envSchema = z.object({
     COMFYUI_WORKFLOW_PATH: z.string().default('src/workflows'),
     MODEL_CONFIG_PATH: z.string().default('modelConfiguration.json'),
     COMFYUI_UNIT_NAME: z.string().default('comfyui'),
-    
+
     COMFYUI_IDLE_MINUTES: z.preprocess(toNumber, z.number().int().positive().default(10)),
     COMFYUI_START_TIMEOUT_SECONDS: z.preprocess(toNumber, z.number().int().positive().default(120)),
     COMFYUI_WS_CONNECT_TIMEOUT_MS: z.preprocess(toNumber, z.number().int().positive().default(10000)),
     COMFYUI_WS_IMAGE_TIMEOUT_MS: z.preprocess(toNumber, z.number().int().positive().default(300000)),
-    
+
     GENERATION_MAX_RETRIES: z.preprocess(toNumber, z.number().int().nonnegative().default(2)),
     GENERATION_RETRY_BASE_MS: z.preprocess(toNumber, z.number().int().positive().default(2000)),
     GENERATION_VRAM_MIN_FREE_GIB: z.preprocess(toNumber, z.number().int().nonnegative().default(4)),
-    
+
     SASL_ACCOUNT: z.string().optional(),
     SASL_PASSWORD: z.string().optional(),
-    
+
     LOG_LEVEL: z.string().default('info'),
     LOG_TO_FILE: z.preprocess((v) => v === 'true' || v === true, z.boolean().default(false)),
-    
+
     COMFYUI_START_POLL_INTERVAL_MS: z.preprocess(toNumber, z.number().int().positive().default(2000)),
 });
 
-let _env: any = null;
+let _env: z.infer<typeof envSchema> | null = null;
 
-function getValidatedEnv() {
+function getValidatedEnv(): z.infer<typeof envSchema> {
     if (_env) return _env;
 
     const parsed = envSchema.safeParse(process.env);
@@ -67,13 +67,11 @@ function getValidatedEnv() {
     return _env;
 }
 
-// Using a proxy to allow lazy-loading of the validated environment.
-// This prevents the validation from running immediately upon module import,
-// which allows tests to setup process.env before the first access.
-const lazyEnv = new Proxy({} as any, {
+// Using a Proxy to allow lazy-loading of the validated environment without using 'any'.
+const lazyEnv = new Proxy({} as z.infer<typeof envSchema>, {
     get(_, prop) {
-        return getValidatedEnv()[prop];
-    }
+        return getValidatedEnv()[prop as keyof z.infer<typeof envSchema>];
+    },
 });
 
 export default lazyEnv;

@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { envSchema } from './env';
-import { describe, expect, it, vi, beforeEach, afterAll } from 'vitest';
 
 describe('env validation (Zod)', () => {
     const originalEnv = process.env;
