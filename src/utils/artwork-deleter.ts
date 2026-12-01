@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import { join } from 'node:path';
-import { COMFYUI_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
+import { COMFYUI_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
 
 /**
  * Result of a deletion pass over the art folder.

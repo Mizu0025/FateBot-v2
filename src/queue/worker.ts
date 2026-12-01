@@ -1,10 +1,10 @@
-import { RETRY_CONFIG, type RetryConfig } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { type GenerationResult, ImageGenerator } from '../image-generation/image-generator.js';
-import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager.js';
-import { SystemError, UserError } from '../types/errors.js';
-import { classifyGenerationError } from '../utils/error-utils.js';
-import { PromptQueue, type PromptQueueItem } from './queue.js';
+import { RETRY_CONFIG, type RetryConfig } from '../config/constants';
+import { logger } from '../config/logger';
+import { type GenerationResult, ImageGenerator } from '../image-generation/image-generator';
+import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager';
+import { SystemError, UserError } from '../types/errors';
+import { classifyGenerationError } from '../utils/error-utils';
+import { PromptQueue, type PromptQueueItem } from './queue';
 
 /**
  * The background worker coroutine that drains the prompt queue.

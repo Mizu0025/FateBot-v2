@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { redactIrcLine } from './bot-client.js';
+import { redactIrcLine } from './bot-client';
 
 /**
  * P1-2 acceptance: the `raw` IRC stream includes the SASL handshake

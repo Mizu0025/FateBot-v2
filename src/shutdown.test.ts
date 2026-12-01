@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { logger } from './config/logger.js';
-import { wireProcessSignals } from './shutdown.js';
+import { logger } from './config/logger';
+import { wireProcessSignals } from './shutdown';
 
 vi.mock('./config/logger');
 

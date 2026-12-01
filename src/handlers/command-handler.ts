@@ -1,8 +1,8 @@
-import { BOT_CONFIG, COMFYUI_SERVICE_CONFIG, HELP_MESSAGES } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { ModelLoader } from '../config/model-loader.js';
-import type { MessageSender } from '../types/irc.js';
-import { deleteArtworkTarget } from '../utils/artwork-deleter.js';
+import { BOT_CONFIG, COMFYUI_SERVICE_CONFIG, HELP_MESSAGES } from '../config/constants';
+import { logger } from '../config/logger';
+import { ModelLoader } from '../config/model-loader';
+import type { MessageSender } from '../types/irc';
+import { deleteArtworkTarget } from '../utils/artwork-deleter';
 
 /**
  * Extracts the single argument following the `--delete` flag, or '' if absent.
@@ -12,11 +12,11 @@ function extractDeleteArg(message: string): string {
     return match ? (match[1] ?? match[2]) : '';
 }
 
-import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager.js';
-import type { InactivityManager } from '../managers/inactivity-manager.js';
-import type { PromptQueue } from '../queue/queue.js';
-import { PromptParser } from '../text-filter/prompt-parser.js';
-import { UserError } from '../types/errors.js';
+import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager';
+import type { InactivityManager } from '../managers/inactivity-manager';
+import type { PromptQueue } from '../queue/queue';
+import { PromptParser } from '../text-filter/prompt-parser';
+import { UserError } from '../types/errors';
 
 /**
  * Handles specific bot commands and image generation requests.

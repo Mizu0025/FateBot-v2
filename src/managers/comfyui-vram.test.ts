@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { SystemError } from '../types/errors.js';
-import { type GpuMemory, InsufficientVRAMError, VramProbe } from './comfyui-vram.js';
+import { SystemError } from '../types/errors';
+import { type GpuMemory, InsufficientVRAMError, VramProbe } from './comfyui-vram';
 
 vi.mock('../config/logger');
 // Explicit factory: vitest's bare auto-mock does not bind `vi.fn` reliably

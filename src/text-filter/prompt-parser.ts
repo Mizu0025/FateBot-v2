@@ -1,7 +1,7 @@
-import { BOT_CONFIG, GENERATION_DEFAULTS } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { UserError } from '../types/errors.js';
-import type { FilteredPrompt } from '../types/index.js';
+import { BOT_CONFIG, GENERATION_DEFAULTS } from '../config/constants';
+import { logger } from '../config/logger';
+import { UserError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
 
 /**
  * Hard safety bounds on user-supplied generation parameters.

@@ -1,7 +1,7 @@
-import { BOT_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import type { IrcMessageEvent } from '../types/irc.js';
-import type { CommandHandler } from './command-handler.js';
+import { BOT_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
+import type { IrcMessageEvent } from '../types/irc';
+import type { CommandHandler } from './command-handler';
 
 const FLAG_ALIASES = new Map<string, string>([
     ['--help', '--help'],

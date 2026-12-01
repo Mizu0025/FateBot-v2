@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, type Mock, type Mocked, vi } from 'vitest';
-import { ImageGenerator } from '../image-generation/image-generator.js';
-import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager.js';
-import { InsufficientVRAMError } from '../managers/comfyui-vram.js';
-import { SystemError, UserError } from '../types/errors.js';
-import type { FilteredPrompt } from '../types/index.js';
-import { PromptQueue, type PromptQueueItem } from './queue.js';
-import { GenerationWorker } from './worker.js';
+import { ImageGenerator } from '../image-generation/image-generator';
+import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager';
+import { InsufficientVRAMError } from '../managers/comfyui-vram';
+import { SystemError, UserError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
+import { PromptQueue, type PromptQueueItem } from './queue';
+import { GenerationWorker } from './worker';
 
 vi.mock('../config/logger');
 vi.mock('../image-generation/image-generator');

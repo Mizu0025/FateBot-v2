@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BOT_CONFIG } from '../config/constants.js';
-import { UserError } from '../types/errors.js';
-import { PromptParser } from './prompt-parser.js';
+import { BOT_CONFIG } from '../config/constants';
+import { UserError } from '../types/errors';
+import { PromptParser } from './prompt-parser';
 
 describe('PromptParser', () => {
     beforeEach(() => {

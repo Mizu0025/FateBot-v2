@@ -1,16 +1,16 @@
 import * as fs from 'node:fs';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { logger } from '../config/logger.js';
-import { ModelLoader } from '../config/model-loader.js';
-import { SystemError } from '../types/errors.js';
-import type { FilteredPrompt } from '../types/index.js';
-import { ComfyUIClient } from './comfyui-client.js';
-import { getDomainPath, getImageFilename } from './filename-utils.js';
-import { ImageGenerator } from './image-generator.js';
-import { ImageGrid } from './image-grid.js';
-import { PromptProcessor } from './prompt-processor.js';
-import { WorkflowLoader } from './workflow-loader.js';
+import { logger } from '../config/logger';
+import { ModelLoader } from '../config/model-loader';
+import { SystemError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
+import { ComfyUIClient } from './comfyui-client';
+import { getDomainPath, getImageFilename } from './filename-utils';
+import { ImageGenerator } from './image-generator';
+import { ImageGrid } from './image-grid';
+import { PromptProcessor } from './prompt-processor';
+import { WorkflowLoader } from './workflow-loader';
 
 // Mock all dependencies
 vi.mock('./comfyui-client');

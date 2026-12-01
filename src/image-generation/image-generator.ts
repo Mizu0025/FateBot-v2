@@ -1,16 +1,16 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { COMFYUI_CONFIG, GENERATION_DEFAULTS } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { ModelLoader } from '../config/model-loader.js';
-import { SystemError, UserError } from '../types/errors.js';
-import type { FilteredPrompt, PromptData } from '../types/index.js';
-import { ComfyUIClient } from './comfyui-client.js';
-import { getDomainPath, getImageFilename } from './filename-utils.js';
-import { ImageGrid } from './image-grid.js';
-import { PromptProcessor } from './prompt-processor.js';
-import { WorkflowLoader } from './workflow-loader.js';
+import { COMFYUI_CONFIG, GENERATION_DEFAULTS } from '../config/constants';
+import { logger } from '../config/logger';
+import { ModelLoader } from '../config/model-loader';
+import { SystemError, UserError } from '../types/errors';
+import type { FilteredPrompt, PromptData } from '../types/index';
+import { ComfyUIClient } from './comfyui-client';
+import { getDomainPath, getImageFilename } from './filename-utils';
+import { ImageGrid } from './image-grid';
+import { PromptProcessor } from './prompt-processor';
+import { WorkflowLoader } from './workflow-loader';
 
 /**
  * The outcome of a single image generation request.

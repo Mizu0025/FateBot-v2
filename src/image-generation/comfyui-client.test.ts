@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 import WebSocket from 'ws';
-import { COMFYUI_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { minimalWorkflowData } from '../test-utils.js';
-import { SystemError } from '../types/errors.js';
-import { ComfyUIClient } from './comfyui-client.js';
+import { COMFYUI_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
+import { minimalWorkflowData } from '../test-utils';
+import { SystemError } from '../types/errors';
+import { ComfyUIClient } from './comfyui-client';
 
 // Mock dependencies
 vi.mock('ws');
-vi.mock('uuid', () => ({ v4: () => 'test-client-id' }));
+vi.mock('node:crypto', () => ({ randomUUID: () => 'test-client-id' }));
 vi.mock('../config/constants', () => ({
     COMFYUI_CONFIG: {
         ADDRESS: 'localhost',

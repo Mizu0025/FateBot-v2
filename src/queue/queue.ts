@@ -1,6 +1,6 @@
-import { logger } from '../config/logger.js';
-import { UserError } from '../types/errors.js';
-import type { FilteredPrompt } from '../types/index.js';
+import { logger } from '../config/logger';
+import { UserError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
 
 /**
  * The slice of the prompt queue that idle-state observers depend on.

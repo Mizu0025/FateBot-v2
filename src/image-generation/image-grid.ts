@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import sharp, { type Sharp } from 'sharp';
-import { COMFYUI_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { getDomainPath, getImageFilename } from './filename-utils.js';
+import { COMFYUI_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
+import { getDomainPath, getImageFilename } from './filename-utils';
 
 /**
  * Handles the creation of composite image grids (montages) from multiple individual images

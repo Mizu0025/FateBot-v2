@@ -1,20 +1,22 @@
-import { VramProbe } from '../managers/comfyui-vram.js';
-import env from './env.js';
+import { VramProbe } from '../managers/comfyui-vram';
+import env from './env';
+
+// Non-null assertion because env.ts handles the process exit on validation failure.
+const validatedEnv = env!;
 
 /**
  * Bot connection and identification settings. TLS is env-driven (P1-3):
- * it defaults on for the conventional TLS port (6697) but can be forced
- * on/off explicitly for non-standard ports.
+ * it defaults on for the conventional TLS port 6697 but can be forced on/off explicitly for non-standard ports.
  */
 export const BOT_CONFIG = {
-    SERVER: env.SERVER,
-    CHANNEL: env.CHANNEL,
-    NICK: env.NICK,
-    TRIGGER_WORD: env.TRIGGER_WORD,
-    PORT: env.PORT,
-    TLS: env.TLS,
-    SASL_ACCOUNT: env.SASL_ACCOUNT,
-    SASL_PASSWORD: env.SASL_PASSWORD,
+    SERVER: validatedEnv.SERVER,
+    CHANNEL: validatedEnv.CHANNEL,
+    NICK: validatedEnv.NICK,
+    TRIGGER_WORD: validatedEnv.TRIGGER_WORD,
+    PORT: validatedEnv.PORT,
+    TLS: validatedEnv.TLS,
+    SASL_ACCOUNT: validatedEnv.SASL_ACCOUNT,
+    SASL_PASSWORD: validatedEnv.SASL_PASSWORD,
 } as const;
 
 /**
@@ -37,14 +39,14 @@ export type ComfyUiConfig = {
 };
 
 export const COMFYUI_CONFIG: ComfyUiConfig = {
-    ADDRESS: env.COMFYUI_ADDRESS,
-    PORT: env.COMFYUI_PORT,
-    DOMAIN_PATH: env.COMFYUI_DOMAIN_PATH,
-    FOLDER_PATH: env.COMFYUI_FOLDER_PATH,
-    WORKFLOW_PATH: env.COMFYUI_WORKFLOW_PATH,
-    MODEL_CONFIG_PATH: env.MODEL_CONFIG_PATH,
-    WS_CONNECT_TIMEOUT_MS: env.COMFYUI_WS_CONNECT_TIMEOUT_MS,
-    WS_IMAGE_TIMEOUT_MS: env.COMFYUI_WS_IMAGE_TIMEOUT_MS,
+    ADDRESS: validatedEnv.COMFYUI_ADDRESS,
+    PORT: validatedEnv.COMFYUI_PORT,
+    DOMAIN_PATH: validatedEnv.COMFYUI_DOMAIN_PATH,
+    FOLDER_PATH: validatedEnv.COMFYUI_FOLDER_PATH,
+    WORKFLOW_PATH: validatedEnv.COMFYUI_WORKFLOW_PATH,
+    MODEL_CONFIG_PATH: validatedEnv.MODEL_CONFIG_PATH,
+    WS_CONNECT_TIMEOUT_MS: validatedEnv.COMFYUI_WS_CONNECT_TIMEOUT_MS,
+    WS_IMAGE_TIMEOUT_MS: validatedEnv.COMFYUI_WS_IMAGE_TIMEOUT_MS,
 };
 
 /**
@@ -63,10 +65,10 @@ export type ComfyUiServiceConfig = {
 };
 
 export const COMFYUI_SERVICE_CONFIG: ComfyUiServiceConfig = {
-    UNIT_NAME: env.COMFYUI_UNIT_NAME,
-    IDLE_MINUTES: env.COMFYUI_IDLE_MINUTES,
-    START_TIMEOUT_SECONDS: env.COMFYUI_START_TIMEOUT_SECONDS,
-    START_POLL_INTERVAL_MS: env.COMFYUI_START_POLL_INTERVAL_MS,
+    UNIT_NAME: validatedEnv.COMFYUI_UNIT_NAME,
+    IDLE_MINUTES: validatedEnv.COMFYUI_IDLE_MINUTES,
+    START_TIMEOUT_SECONDS: validatedEnv.COMFYUI_START_TIMEOUT_SECONDS,
+    START_POLL_INTERVAL_MS: validatedEnv.COMFYUI_START_POLL_INTERVAL_MS,
 };
 
 /**
@@ -76,16 +78,7 @@ export const HELP_MESSAGES = {
     imageGeneration: `To generate an image, type: ${BOT_CONFIG.TRIGGER_WORD} <your_prompt>`,
     promptStructure: `${BOT_CONFIG.TRIGGER_WORD} <prompt_text> --width=<width> --height=<height> --model=<model> --no <negative_prompt_text> --count=<count> --seed=<seed>`,
     promptExample: 'Example:  a beautiful landscape --width=1024 --height=768 --model=epicMode --no=ugly, blurry',
-    controlCommands: `Control Flags (can be added to any command):
-  --help                Show this help message
-  --models              List available models
-  --start-comfyui       Start ComfyUI service immediately
-  --stop-comfyui        Stop ComfyUI service
-  --delete <target>     Delete images. Target can be:
-                        - A prompt ID (e.g. --delete 8cc05a...)
-                        - "all" (clears everything)
-                        - A number (e.g. --delete 5 to remove last 5 generations)
-                        - A date (e.g. --delete 2026-12-01)`,
+    controlCommands: `Control Flags (can be added to any command):\n  --help                Show this help message\n  --models              List available models\n  --start-comfyui       Start ComfyUI service immediately\n  --stop-comfyui        Stop ComfyUI service\n  --delete <target>     Delete images. Target can be:\n                        - A prompt ID (e.g. --delete 8cc05a...)\n                        - "all" (clears everything)\n                        - A number (e.g. --delete 5 to remove last 5 generations)\n                        - A date (e.g. --delete 2026-12-01)`,
 } as const;
 
 /**
@@ -102,8 +95,8 @@ export const GENERATION_DEFAULTS = {
 /**
  * Generation retry policy (P2-6). A retryable (transient) failure is
  * re-attempted up to {@link MAX_RETRIES} more times; the worker waits
- * {@link BASE_MS} before the first retry and grows that wait for each further
- * retry. Surfaced so the worker can be driven by tests while production reads
+ * before each retry (each retry multiplies the base, with
+ * jitter added). Surfaced so the worker can be driven by tests while production reads
  * the env-validated values.
  */
 export type RetryConfig = {
@@ -114,34 +107,29 @@ export type RetryConfig = {
 };
 
 export const RETRY_CONFIG: RetryConfig = {
-    MAX_RETRIES: env.GENERATION_MAX_RETRIES,
-    BASE_MS: env.GENERATION_RETRY_BASE_MS,
+    MAX_RETRIES: validatedEnv.GENERATION_MAX_RETRIES,
+    BASE_MS: validatedEnv.GENERATION_RETRY_BASE_MS,
 };
 
 /**
  * VRAM headroom gate. Before a generation starts (and before ComfyUI is
- * started at all) the worker checks that at least {@link MIN_FREE_GIB} GiB of
- * GPU memory are free; if not, the job is refused immediately with a
- * retryable `InsufficientVRAM` error instead of burning ~20 s of GPU time and
- * dying mid-decode with CUDA out-of-memory. `0` disables the check (a machine
- * whose GPU is dedicated to ComfyUI never sees contention). The read itself is
- * best-effort: a machine where no GPU tool reports anything falls back to
- * "unknown" and the check is skipped rather than blocking generations.
- *
- * Kept mutable (like the ComfyUI config) so tests can override thresholds and
- * stub the reader.
+ * started at all) the worker checks that at least this many GiB of the GPU's memory is free. A shared GPU can
+ * otherwise accept a job that then dies mid-decode with CUDA OOM. `0`
+ * disables the check. A machine
+ * whose GPU is dedicated to ComfyUI never sees contention. The read itself is
+ * best-effort, potentially returning null if hardware access fails.
  */
 export type VramGateConfig = {
     /** Minimum free GPU memory (GiB) required to start a generation. 0 disables. */
     MIN_FREE_GIB: number;
     /**
      * Reads (total, free) GiB of GPU memory from the platform tooling.
-     * `null` means "no usable measurement" — the caller skips the check.
+     * `null` means \"no usable measurement\" — the caller skips the check.
      */
     read: () => Promise<{ totalGiB: number; freeGiB: number } | null>;
 };
 
 export const VRAM_GATE_CONFIG: VramGateConfig = {
-    MIN_FREE_GIB: env.GENERATION_VRAM_MIN_FREE_GIB,
+    MIN_FREE_GIB: validatedEnv.GENERATION_VRAM_MIN_FREE_GIB,
     read: VramProbe.readGpuMemory,
 };

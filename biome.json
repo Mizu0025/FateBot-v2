@@ -25,6 +25,9 @@
             "preset": "recommended",
             "complexity": {
                 "noStaticOnlyClass": "off"
+            },
+            "suspicious": {
+                "noExplicitAny": "error"
             }
         }
     },

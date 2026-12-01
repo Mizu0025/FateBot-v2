@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { COMFYUI_CONFIG, COMFYUI_SERVICE_CONFIG, VRAM_GATE_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import { SystemError } from '../types/errors.js';
-import { InsufficientVRAMError } from './comfyui-vram.js';
+import { COMFYUI_CONFIG, COMFYUI_SERVICE_CONFIG, VRAM_GATE_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
+import { SystemError } from '../types/errors';
+import { InsufficientVRAMError } from './comfyui-vram';
 
 const execFileAsync = promisify(execFile);
 /** How long a single readiness probe may take before being treated as "down". */

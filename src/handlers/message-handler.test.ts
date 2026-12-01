@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, type Mocked, vi } from 'vitest';
-import { BOT_CONFIG } from '../config/constants.js';
-import type { CommandHandler } from './command-handler.js';
-import { MessageHandler } from './message-handler.js';
+import { BOT_CONFIG } from '../config/constants';
+import type { CommandHandler } from './command-handler';
+import { MessageHandler } from './message-handler';
 
 vi.mock('../config/logger');
 

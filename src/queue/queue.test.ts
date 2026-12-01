@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { logger } from '../config/logger.js';
-import { UserError } from '../types/errors.js';
-import type { FilteredPrompt } from '../types/index.js';
-import { MAX_QUEUE_LIMIT, PromptQueue, type PromptQueueItem } from './queue.js';
+import { logger } from '../config/logger';
+import { UserError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
+import { MAX_QUEUE_LIMIT, PromptQueue, type PromptQueueItem } from './queue';
 
 // Helper to build a minimal, fully-typed queued request.
 const makeItem = (id: number): PromptQueueItem => ({

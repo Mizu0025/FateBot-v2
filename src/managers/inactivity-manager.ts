@@ -1,7 +1,7 @@
-import { COMFYUI_SERVICE_CONFIG } from '../config/constants.js';
-import { logger } from '../config/logger.js';
-import type { QueueMonitor } from '../queue/queue.js';
-import type { ComfyUiServiceManager } from './comfyui-service-manager.js';
+import { COMFYUI_SERVICE_CONFIG } from '../config/constants';
+import { logger } from '../config/logger';
+import type { QueueMonitor } from '../queue/queue';
+import type { ComfyUiServiceManager } from './comfyui-service-manager';
 
 /**
  * Monitors the prompt queue and stops the ComfyUI service after a period of
