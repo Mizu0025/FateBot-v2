@@ -1,7 +1,5 @@
-import { type z } from 'zod';
 import { VramProbe } from '../managers/comfyui-vram';
-import { type Env } from './env';
-import env from './env';
+import env, { type Env } from './env';
 
 // Use validatedEnv because env.ts handles the process exit on validation failure.
 const validatedEnv = env as unknown as Env;
@@ -80,7 +78,7 @@ export const HELP_MESSAGES = {
     imageGeneration: `To generate an image, type: ${BOT_CONFIG.TRIGGER_WORD} <your_prompt>`,
     promptStructure: `${BOT_CONFIG.TRIGGER_WORD} <prompt_text> --width=<width> --height=<height> --model=<model> --no <negative_prompt_text> --count=<count> --seed=<seed>`,
     promptExample: 'Example:  a beautiful landscape --width=1024 --height=768 --model=epicMode --no=ugly, blurry',
-    controlCommands: `Control Flags (can be added to any command):\\n  --help                Show this help message\\n  --models              List available models\\n  --start-comfyui       Start ComfyUI service immediately\\n  --stop-comfyui        Stop ComfyUI service\\n  --delete <target>     Delete images. Target can be:\\\n                        - A prompt ID (e.g. --delete 8cc05a...)\\\\n                        - \"all\" (clears everything)\\\\n                        - A number (e.g. --delete 5 to remove last 5 generations)\\\\n                        - A date (e.g. --delete 2026-12-01)`,
+    controlCommands: `Control Flags (can be added to any command):\\n  --help                Show this help message\\n  --models              List available models\\n  --start-comfyui       Start ComfyUI service immediately\\n  --stop-comfyui        Stop ComfyUI service\\n  --delete <target>     Delete images. Target can be:\\n                        - A prompt ID (e.g. --delete 8cc05a...)\\n                        - "all" (clears everything)\\n                        - A number (e.g. --delete 5 to remove last 5 generations)\\n                        - A date (e.g. --delete 2026-12-01)`,
 } as const;
 
 /**
