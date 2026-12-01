@@ -49,9 +49,9 @@ describe('deleteArtworkTarget', () => {
         // Arrange
         // Batch A (oldest), Batch B (middle), Batch C (newest)
         readdirMock.mockResolvedValue(['a_0.webp', 'b_0.webp', 'c_0.webp']);
-        
+
         statMock.mockImplementation(async (path: string) => {
-            const name = String(path).split('/').pop()!;
+            const name = String(path).split('/').pop() ?? '';
             let mtime = new Date(0);
             if (name.startsWith('a')) mtime = new Date(1000);
             if (name.startsWith('b')) mtime = new Date(2000);
@@ -74,9 +74,9 @@ describe('deleteArtworkTarget', () => {
         // Arrange
         const targetDate = '2026-12-01';
         readdirMock.mockResolvedValue(['old_0.webp', 'new_0.webp', 'target_0.webp']);
-        
+
         statMock.mockImplementation(async (path: string) => {
-            const name = String(path).split('/').pop()!;
+            const name = String(path).split('/').pop() ?? '';
             let mtime = new Date('2025-01-01');
             if (name === 'new_0.webp') mtime = new Date('2026-12-02');
             if (name === 'target_0.webp') mtime = new Date('2026-12-01T12:00:00');
@@ -94,10 +94,10 @@ describe('deleteArtworkTarget', () => {
     it('should skip subdirectories in "all" mode', async () => {
         // Arrange
         readdirMock.mockResolvedValue(['abc_0.webp', 'archive']);
-        statMock.mockImplementation(async (path: string) => ({ 
+        statMock.mockImplementation(async (path: string) => ({
             isFile: () => !String(path).endsWith('archive'),
             mtimeMs: 0,
-            mtime: new Date(0)
+            mtime: new Date(0),
         }));
 
         // Act
@@ -133,7 +133,7 @@ describe('deleteArtworkTarget', () => {
         await expect(deleteArtworkTarget('../etc/passwd')).rejects.toThrow(/Invalid target format/);
         await expect(deleteArtworkTarget('a/b')).rejects.toThrow(/Invalid target format/);
         await expect(deleteArtworkTarget('bad id')).rejects.toThrow(/Invalid target format/);
-        
+
         // Ensure nothing was read
         expect(readdirMock).not.toHaveBeenCalled();
     });

@@ -34,20 +34,23 @@ export async function deleteArtworkTarget(target: string): Promise<ArtworkDelete
 
     // 1. Validation & Target Identification
     let candidates: string[] = [];
+
+    if (!isAll && !SAFE_ID.test(target)) {
+        throw new Error(`Invalid target format "${target}". Use a prompt id, "all", a number, or a date (YYYY-MM-DD).`);
+    }
+
     const names = await fs.readdir(folder);
 
     if (isAll) {
         candidates = names;
-    } else if (!SAFE_ID.test(target)) {
-        throw new Error(`Invalid target format \"${target}\". Use a prompt id, \"all\", a number, or a date (YYYY-MM-DD).`);
     } else {
         // Check if target is a number (for "last n gens")
         const n = parseInt(target, 10);
-        const isNumber = !isNaN(n) && n.toString() === target;
+        const isNumber = !Number.isNaN(n) && n.toString() === target;
 
         // Check if target is a date (for "on this date")
         const parsedDate = Date.parse(target);
-        const isDate = !isNaN(parsedDate);
+        const isDate = !Number.isNaN(parsedDate);
 
         if (isNumber) {
             // Logic: Find last N generations (batches)
@@ -63,30 +66,28 @@ export async function deleteArtworkTarget(target: string): Promise<ArtworkDelete
                 const filepath = join(folder, name);
                 const stats = await fs.stat(filepath);
 
-                if (!batches.has(id)) {
-                    batches.set(id, { mtime: 0, files: [] });
-                }
-                const batch = batches.get(id)!;
-                batch.files.push(name);
-                if (stats.mtimeMs > batch.mtime) {
-                    batch.mtime = stats.mtimeMs;
+                const existing = batches.get(id);
+                if (existing) {
+                    existing.files.push(name);
+                    if (stats.mtimeMs > existing.mtime) {
+                        existing.mtime = stats.mtimeMs;
+                    }
+                } else {
+                    batches.set(id, { mtime: stats.mtimeMs, files: [name] });
                 }
             }
 
-            // 2. Sort batches by most recent mtime
-            const sortedBatchIds = Array.from(batches.keys()).sort((a, b) => {
-                return batches.get(b)!.mtime - batches.get(a)!.mtime;
-            });
-
-            // 3. Take top N batches and collect their files
-            const topIds = sortedBatchIds.slice(0, n);
-            for (const id of topIds) {
-                candidates.push(...batches.get(id)!.files);
+            // 2. Sort batches by most recent mtime, take the top N generations,
+            //    then collect every file belonging to those batches.
+            const sortedBatches = Array.from(batches.values()).sort((a, b) => b.mtime - a.mtime);
+            const topBatches = sortedBatches.slice(0, n);
+            for (const batch of topBatches) {
+                candidates.push(...batch.files);
             }
         } else if (isDate) {
             // Logic: Find files modified on this specific date
             const targetDateStr = new Date(parsedDate).toISOString().split('T')[0];
-            
+
             for (const name of names) {
                 const filepath = join(folder, name);
                 const stats = await fs.stat(filepath);
