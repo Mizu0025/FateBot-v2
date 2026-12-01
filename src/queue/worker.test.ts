@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, type Mock, type Mocked, vi } from 'vi
 import { ImageGenerator } from '../image-generation/image-generator.js';
 import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager.js';
 import { InsufficientVRAMError } from '../managers/comfyui-vram.js';
-import type { FilteredPrompt } from '../types/index.js';
 import { SystemError, UserError } from '../types/errors.js';
+import type { FilteredPrompt } from '../types/index.js';
 import { PromptQueue, type PromptQueueItem } from './queue.js';
 import { GenerationWorker } from './worker.js';
 

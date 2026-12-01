@@ -1,6 +1,4 @@
-export class Client {
-    constructor(options?: unknown) {}
-}
+export class Client {}
 
 const ircFramework = { Client };
 export default ircFramework;

@@ -2,8 +2,8 @@ import { v4 as uuidv4 } from 'uuid';
 import WebSocket from 'ws';
 import { COMFYUI_CONFIG } from '../config/constants.js';
 import { logger } from '../config/logger.js';
-import type { WorkflowData } from '../types/index.js';
 import { type ErrorDetails, SystemError } from '../types/errors.js';
+import type { WorkflowData } from '../types/index.js';
 
 /** A message type known to arrive over the ComfyUI WebSocket. */
 export type ComfyUIMessageType = 'executing' | 'execution_error' | 'status' | string;

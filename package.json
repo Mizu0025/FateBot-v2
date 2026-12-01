@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit -p tsconfig.tests.json",
     "lint": "biome check src",
     "lint:fix": "biome check --write src",
-    "format": "biome format src"
+    "format": "biome format src",
+    "lint:eslint": "eslint src --ext .ts"
   },
   "dependencies": {
     "@types/node": "26.6.11",
@@ -26,9 +27,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "dotenv-cli": "^11.1.0",
+    "eslint": "^10.16.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }
