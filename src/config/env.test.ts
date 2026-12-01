@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { envSchema } from './env';
 
 describe('env schema and validation', () => {
@@ -33,7 +33,7 @@ describe('env schema and validation', () => {
         delete process.env.LOG_LEVEL;
         delete process.env.LOG_TO_FILE;
         delete process.env.COMFYUI_START_POLL_INTERVAL_MS;
-        
+
         process.env.NODE_ENV = 'test';
     });
 
@@ -51,7 +51,7 @@ describe('env schema and validation', () => {
         process.env.SERVER = '127.0.0.1';
         process.env.PORT = '9999';
         process.env.TLS = 'true';
-        
+
         const result = envSchema.safeParse(process.env);
         expect(result.success).toBe(true);
         if (result.success) {
@@ -103,18 +103,18 @@ describe('lazyEnv validation errors and success', () => {
 
     it('should populate _env and return it on successful first access', async () => {
         process.env.SERVER = 'test-server';
-        
+
         const { default: lazyEnv } = await import('./env');
         const val = lazyEnv.SERVER;
-        
+
         expect(val).toBe('test-server');
     });
 
     it('should return cached _env on subsequent access', async () => {
         process.env.SERVER = 'cached-server';
-        
+
         const { default: lazyEnv } = await import('./env');
-        
+
         // First access triggers validation and population of _env
         const val1 = lazyEnv.SERVER;
         expect(val1).toBe('cached-server');
@@ -127,9 +127,9 @@ describe('lazyEnv validation errors and success', () => {
     it('should throw error in test mode when validation fails', async () => {
         process.env.NODE_ENV = 'test';
         process.env.PORT = 'not-a-number';
-        
+
         const { default: lazyEnv } = await import('./env');
-        
+
         await expect(async () => {
             const _ = lazyEnv.PORT;
         }).rejects.toThrow(/Invalid environment variables/);
@@ -138,25 +138,25 @@ describe('lazyEnv validation errors and success', () => {
     it('should exit process in non-test mode when validation fails', async () => {
         process.env.NODE_ENV = 'production';
         process.env.PORT = 'not-a-number';
-        
-        const exitSpy = vi.spyOn(process, 'exit').mockImplementation((code: any) => {
+
+        const exitSpy = vi.spyOn(process, 'exit').mockImplementation((code: unknown) => {
             throw new Error(`Process exited with code ${code}`);
         });
         const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         const { default: lazyEnv } = await import('./env');
-        
+
         try {
             await (async () => {
                 const _ = lazyEnv.PORT;
             })();
-        } catch (e: any) {
+        } catch (_e: unknown) {
             // expected error
         }
 
         expect(exitSpy).toHaveBeenCalledWith(1);
         expect(errorSpy).toHaveBeenCalled();
-        
+
         exitSpy.mockRestore();
         errorSpy.mockRestore();
     });
