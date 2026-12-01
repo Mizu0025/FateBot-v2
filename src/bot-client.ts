@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import IRC from 'irc-framework';
 import { BOT_CONFIG } from './config/constants';
 import { logger } from './config/logger';

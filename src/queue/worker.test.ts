@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, type Mock, type Mocked, vi } from 'vi
 import { ImageGenerator } from '../image-generation/image-generator';
 import type { ComfyUiServiceManager } from '../managers/comfyui-service-manager';
 import { InsufficientVRAMError } from '../managers/comfyui-vram';
-import type { FilteredPrompt } from '../types';
 import { SystemError, UserError } from '../types/errors';
+import type { FilteredPrompt } from '../types/index';
 import { PromptQueue, type PromptQueueItem } from './queue';
 import { GenerationWorker } from './worker';
 

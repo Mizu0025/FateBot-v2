@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import { COMFYUI_CONFIG } from '../config/constants';
 import { logger } from '../config/logger';
-import type { ModelConfiguration } from '../types';
+import type { ModelConfiguration } from '../types/index';
 
 /**
  * Handles the loading and listing of model configurations

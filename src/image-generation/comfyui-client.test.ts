@@ -9,7 +9,7 @@ import { ComfyUIClient } from './comfyui-client';
 
 // Mock dependencies
 vi.mock('ws');
-vi.mock('uuid', () => ({ v4: () => 'test-client-id' }));
+vi.mock('node:crypto', () => ({ randomUUID: () => 'test-client-id' }));
 vi.mock('../config/constants', () => ({
     COMFYUI_CONFIG: {
         ADDRESS: 'localhost',

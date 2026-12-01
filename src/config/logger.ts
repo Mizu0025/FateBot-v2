@@ -1,10 +1,14 @@
 import { join } from 'node:path';
 import winston from 'winston';
+import type { Env } from './env';
 import env from './env';
+
+// Use validatedEnv because env.ts handles the process exit on validation failure.
+const validatedEnv = env as unknown as Env;
 
 // Read log-level / file-logging from the validated environment (single source
 // of truth, P1-5) instead of direct `process.env` reads.
-const { LOG_LEVEL, LOG_TO_FILE } = env;
+const { LOG_LEVEL, LOG_TO_FILE } = validatedEnv;
 
 // Define custom log format for console (colorized and readable)
 const consoleFormat = winston.format.combine(

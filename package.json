@@ -1,11 +1,12 @@
 {
   "name": "fatebot-ts",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json && node dist/bot.js",
     "watch": "tsc --watch -p tsconfig.build.json",
-    "start": "dotenv -e .env -- ts-node src/bot.ts",
+    "start": "tsx --env-file=.env src/bot.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit -p tsconfig.tests.json",
     "lint": "biome check src",
@@ -13,22 +14,19 @@
     "format": "biome format src"
   },
   "dependencies": {
-    "@types/node": "26.6.11",
-    "@types/uuid": "11.0.0",
     "@types/ws": "^8.18.2",
-    "dotenv": "17.2.0",
-    "envalid": "8.2.0",
     "irc-framework": "4.14.0",
     "sharp": "^0.35.6",
-    "ts-node": "10.9.2",
-    "uuid": "11.1.0",
     "winston": "3.19.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "dotenv-cli": "7.0.0",
-    "typescript": "5.9.3",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }

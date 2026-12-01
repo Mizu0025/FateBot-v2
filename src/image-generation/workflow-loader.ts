@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs';
 import { join } from 'node:path';
 import { COMFYUI_CONFIG } from '../config/constants';
 import { logger } from '../config/logger';
-import type { WorkflowData } from '../types';
+import type { WorkflowData } from '../types/index';
 
 /**
  * Handles the loading of ComfyUI workflow definitions from JSON files stored on disk.
