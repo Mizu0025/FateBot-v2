@@ -49,6 +49,7 @@ export class CommandHandler {
         this.bot.notice(nick, HELP_MESSAGES.imageGeneration);
         this.bot.notice(nick, HELP_MESSAGES.promptStructure);
         this.bot.notice(nick, HELP_MESSAGES.promptExample);
+        this.bot.notice(nick, HELP_MESSAGES.controlCommands);
     }
 
     /**
@@ -116,7 +117,7 @@ export class CommandHandler {
         if (!arg) {
             this.bot.say(
                 channel,
-                `${nick}: Usage: ${BOT_CONFIG.TRIGGER_WORD} --delete <prompt_id> | ${BOT_CONFIG.TRIGGER_WORD} --delete all`,
+                `${nick}: Usage: ${BOT_CONFIG.TRIGGER_WORD} --delete <prompt_id | all | number | date>`,
             );
             return;
         }

@@ -126,6 +126,10 @@ export class FateBot {
      * Sets up listeners for IRC events like 'registered', 'join', and 'message'.
      */
     private setupEventListeners() {
+        this.bot.on('error', (err: Error) => {
+            logger.error(`[GENERAL ERROR] ${err.message}`, { error: err });
+        });
+
         // 1. Raw protocol traffic (every IRC line sent/received).
         //    Debug-gated AND redacted (P1-2): the raw stream carries the SASL
         //    `AUTH`/`CAP REQ ... account-token` handshake, so an unconditional
