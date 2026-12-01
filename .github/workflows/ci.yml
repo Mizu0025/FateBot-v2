@@ -7,19 +7,19 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
+  test:
+    name: Test
     runs-on: ubuntu-latest
-
     strategy:
       matrix:
         node-version: [26.x]
-
     steps:
     - uses: actions/checkout@v7
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
+        cache: 'npm'
     - run: npm ci
     - name: Build
       run: npm run build
@@ -29,3 +29,48 @@ jobs:
       run: npm run typecheck
     - name: Test (Vitest)
       run: npm test
+
+  coverage:
+    name: Coverage
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    strategy:
+      matrix:
+        node-version: [26.x]
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - run: npm ci
+    - name: Test Coverage
+      run: npm run test:coverage
+    - name: Post Coverage Summary to PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const fs = require('fs');
+          const summary = JSON.parse(fs.readFileSync('coverage/coverage-summary.json', 'utf8'));
+          const body = `### 📊 Coverage Summary
+          | Metric | Percentage |
+          | :--- | :--- |
+          | **Lines** | ${summary.total.lines.pct}% |
+          | **Statements** | ${summary.total.statements.pct}% |
+          | **Functions** | ${summary.total.functions.pct}% |
+          | **Branches** | ${summary.total.branches.pct}% |
+          
+          *Thresholds applied: Lines (88%), Functions (83%), Branches (75%), Statements (88%)*`;
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: body
+          });
+
