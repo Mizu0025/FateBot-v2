@@ -59,7 +59,7 @@ describe('CommandHandler', () => {
 
             await commandHandler.handleHelp(nick);
 
-            expect(mockBot.notice).toHaveBeenCalledTimes(3);
+            expect(mockBot.notice).toHaveBeenCalledTimes(4);
             expect(mockBot.notice).toHaveBeenCalledWith(nick, expect.any(String));
         });
     });
@@ -219,7 +219,7 @@ describe('CommandHandler', () => {
             expect(deleteArtworkTarget).not.toHaveBeenCalled();
             expect(mockBot.say).toHaveBeenCalledWith(
                 '#channel',
-                `user123: Usage: ${BOT_CONFIG.TRIGGER_WORD} --delete <prompt_id> | ${BOT_CONFIG.TRIGGER_WORD} --delete all`,
+                `user123: Usage: ${BOT_CONFIG.TRIGGER_WORD} --delete <prompt_id | all | number | date>`,
             );
         });
 
