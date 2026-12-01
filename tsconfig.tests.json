@@ -5,5 +5,9 @@
     "moduleResolution": "bundler",
     "noEmit": true
   },
-  "include": ["src/**/*.test.ts", "src/test-utils.ts"]
+  "include": [
+    "src/**/*.test.ts",
+    "src/test-utils.ts",
+    "src/**/*.d.ts"
+  ]
 }

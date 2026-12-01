@@ -4,7 +4,6 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "irc-framework": ["./src/types/irc-framework"],
       "config/*": ["./src/config/*"],
       "image-generation/*": ["./src/image-generation/*"],
       "text-filter/*": ["./src/text-filter/*"],

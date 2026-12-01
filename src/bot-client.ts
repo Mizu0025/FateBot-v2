@@ -60,7 +60,7 @@ export class FateBot {
      * Initializes all bot components and sets up event listeners.
      */
     constructor() {
-        this.bot = new IRC.Client() as IrcClient;
+        this.bot = new IRC.Client();
         this.queue = new PromptQueue();
         this.service = new ComfyUiServiceManager();
         this.inactivityManager = new InactivityManager(this.queue, this.service);
