@@ -47,9 +47,11 @@ export const envSchema = z.object({
     COMFYUI_START_POLL_INTERVAL_MS: z.preprocess(toNumber, z.number().int().positive().default(2000)),
 });
 
-let _env: z.infer<typeof envSchema> | null = null;
+export type Env = z.infer<typeof envSchema>;
 
-function getValidatedEnv(): z.infer<typeof envSchema> {
+let _env: Env | null = null;
+
+function getValidatedEnv(): Env {
     if (_env) return _env;
 
     const parsed = envSchema.safeParse(process.env);
@@ -68,9 +70,9 @@ function getValidatedEnv(): z.infer<typeof envSchema> {
 }
 
 // Using a Proxy to allow lazy-loading of the validated environment without using 'any'.
-const lazyEnv = new Proxy({} as z.infer<typeof envSchema>, {
+const lazyEnv = new Proxy({} as Env, {
     get(_, prop) {
-        return getValidatedEnv()[prop as keyof z.infer<typeof envSchema>];
+        return getValidatedEnv()[prop as keyof Env];
     },
 });
 

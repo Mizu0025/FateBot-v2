@@ -1,10 +1,10 @@
 import { join } from 'node:path';
 import winston from 'winston';
-import type { z } from 'zod';
+import type { Env } from './env';
 import env from './env';
 
 // Use validatedEnv because env.ts handles the process exit on validation failure.
-const validatedEnv = env as unknown as z.infer<import('./env').envSchema>;
+const validatedEnv = env as unknown as Env;
 
 // Read log-level / file-logging from the validated environment (single source
 // of truth, P1-5) instead of direct `process.env` reads.
