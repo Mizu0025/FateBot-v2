@@ -22,7 +22,7 @@ describe('deleteArtworkTarget', () => {
         vi.resetAllMocks();
         COMFYUI_CONFIG.FOLDER_PATH = '/mnt/ai_data/artwork/';
         // Default: every listed name is a regular file.
-        statMock.mockImplementation(async (path: string) => ({
+        statMock.mockImplementation(async () => ({
             isFile: () => true,
             mtimeMs: 0,
             mtime: new Date(0),
